@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>ASP NET MVC SignalR</h1>
+<p>Real-Time demonstration</p>
+<hr/> 
+
+<div>
+    Integer: <span id="counter">1</span>
+</div>
+
+<script>
+    const counter = document.getElementById("counter");
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/counterHub")
+        .build();
+
+    connection.on("CounterUpdated", value => {
+        counter.textContent = value;
+    });
+
+    connection.start().catch(error => console.error(error));
+</script>
